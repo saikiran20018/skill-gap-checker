@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skill Gap Checker</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div class="eyebrow">RESUME · JD · DELTA</div>
+      <h1>Skill Gap Checker</h1>
+      <p class="subtitle">
+        Paste a resume and a job description. Claude reads both and tells you
+        exactly what overlaps — and what's missing.
+      </p>
+    </header>
+
+    <section class="input-grid">
+      <div class="field">
+        <label for="resume">RESUME</label>
+        <textarea id="resume" rows="10" placeholder="Paste resume text or skill list..."></textarea>
+      </div>
+      <div class="field">
+        <label for="jd">JOB DESCRIPTION</label>
+        <textarea id="jd" rows="10" placeholder="Paste job description text or required skills..."></textarea>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button id="analyzeBtn" class="btn-primary">Run analysis</button>
+      <button id="sampleBtn" class="btn-secondary">Load sample data</button>
+    </div>
+
+    <div id="errorBox" class="error hidden"></div>
+
+    <section id="results" class="results hidden">
+      <div class="results-top">
+        <div class="gauge-wrap">
+          <svg id="gauge" width="160" height="160" viewBox="0 0 160 160">
+            <circle cx="80" cy="80" r="74" fill="none" stroke="#2A313D" stroke-width="12" />
+            <circle id="gaugeFill" cx="80" cy="80" r="74" fill="none" stroke="#4CAF7D"
+                    stroke-width="12" stroke-linecap="round"
+                    transform="rotate(-90 80 80)" />
+            <text id="gaugeText" x="80" y="78" text-anchor="middle" font-size="34" font-weight="700" fill="#EDEDE7">0%</text>
+            <text x="80" y="102" text-anchor="middle" font-size="11" letter-spacing="1.5" fill="#8A93A3">MATCH</text>
+          </svg>
+        </div>
+        <div class="summary">
+          <div id="summaryHeadline" class="summary-headline"></div>
+          <div class="summary-sub">Based on skills extracted from the resume and job description above.</div>
+        </div>
+      </div>
+
+      <div class="skill-block">
+        <div class="skill-label matched-label">MATCHED SKILLS</div>
+        <div id="matchedChips" class="chip-row"></div>
+      </div>
+
+      <div class="skill-block">
+        <div class="skill-label missing-label">MISSING SKILLS</div>
+        <div id="missingChips" class="chip-row"></div>
+      </div>
+    </section>
+  </div>
+
+  <script src="/static/js/script.js"></script>
+</body>
+</html>
